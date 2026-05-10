@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SourceDisclaimer from "../components/SourceDisclaimer.astro";
+import ChronologyTimeline from "../components/ChronologyTimeline.astro";
 import { getCollection } from "astro:content";
 import { ERA_ORDER, ERA_LABELS } from "../lib/eras";
 import { sortHistoryEntries } from "../lib/nav";
+import { TIMELINE_EVENTS } from "../data/timeline";
 
 const all = sortHistoryEntries(await getCollection("history"));
 const byEra = new Map<string, typeof all>();
@@ -21,25 +23,91 @@ const recent = [...all]
   title="SG Trier 1877 — Vereinsgeschichte"
   description="Belegter Forschungsstand zur Schachgeschichte der SG Trier 1877 — erweiterbar wie ein Archiv."
 >
+  <!-- Kompakter Einstieg: sofort zur Chronologie scrollen -->
   <section class="max-w-3xl">
     <p class="font-serif text-lg text-[color:var(--color-muted)] md:text-xl">
-      Schach in Trier — dokumentiert, quellenbasiert, mit Blick auf 150 Jahre Traditionslinie (2027).
+      Schach in Trier — dokumentiert und quellenbasiert.
     </p>
-    <h1 class="mt-6 font-sans text-4xl font-semibold tracking-tight text-stone-950 md:text-5xl">
+    <h1 class="mt-4 font-sans text-4xl font-semibold tracking-tight text-stone-950 md:text-5xl">
       Vereinsgeschichte
     </h1>
-    <p class="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-stone-800">
-      Diese Sammlung wächst stetig: Epochen, Personen, Quellen und offene Forschungsfragen — im Stil eines
-      Lesewikis, mit klaren Belegen und Raum für Ergänzungen aus Archiv und Vereinsarbeit.
+    <p class="mt-3 max-w-2xl font-serif leading-relaxed text-stone-700">
+      Unten steht die <strong class="font-semibold text-stone-900">Chronologie</strong> — dort kommst du mit einem Klick zum Fließtext. Darunter: Themen nach Epochen (erster Klick = Hauptartikel).
+    </p>
+    <p class="mt-4">
+      <a
+        href="#chronologie-heading"
+        class="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 shadow-sm transition hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]"
+      >
+        Zur Chronologie
+        <span aria-hidden="true">↓</span>
+      </a>
     </p>
   </section>
 
-  <div class="mt-10 max-w-3xl">
+  <div class="mt-14 md:mt-20">
+    <ChronologyTimeline events={TIMELINE_EVENTS} />
+  </div>
+
+  <section class="mt-20 md:mt-24" aria-labelledby="themen-heading">
+    <h2
+      id="themen-heading"
+      class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]"
+    >
+      Weitere Themen & Epochen
+    </h2>
+    <p class="mt-2 max-w-2xl font-serif text-sm text-stone-600">
+      Karte anklicken öffnet den <strong class="text-stone-800">Hauptartikel</strong> dieser Rubrik (nicht nur eine Zwischenliste).
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ERA_ORDER.map((era) => {
+          const pages = sortHistoryEntries(byEra.get(era) ?? []);
+          const lead = pages[0];
+          const primaryHref = lead ? `/geschichte/${lead.id}` : `/geschichte/epoche/${era}`;
+          const moreCount = pages.length > 1 ? pages.length - 1 : 0;
+          return (
+            <article class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white/90 shadow-sm transition hover:border-stone-300 hover:shadow-md">
+              <a
+                href={primaryHref}
+                class="group flex flex-1 flex-col p-5 transition duration-200 hover:-translate-y-px motion-reduce:transform-none"
+              >
+                <span class="font-sans font-semibold text-stone-950 group-hover:text-[color:var(--color-accent)]">
+                  {ERA_LABELS[era]}
+                </span>
+                <span class="mt-2 line-clamp-3 flex-1 font-serif text-sm leading-relaxed text-stone-600">
+                  {lead?.data.summary ?? "Artikel folgen."}
+                </span>
+                <span class="mt-4 text-sm font-semibold text-[color:var(--color-accent)]">
+                  {lead ? "Text lesen →" : "Übersicht →"}
+                </span>
+              </a>
+              {moreCount > 0 && (
+                <div class="border-t border-stone-100 bg-stone-50/80 px-5 py-2.5 text-center">
+                  <a
+                    href={`/geschichte/epoche/${era}`}
+                    class="text-xs font-medium text-[color:var(--color-muted)] underline-offset-2 hover:text-[color:var(--color-accent)] hover:underline"
+                  >
+                    + {moreCount} weitere Artikel dieser Epoche
+                  </a>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <div class="mt-16 max-w-3xl border-t border-stone-200 pt-12">
     <SourceDisclaimer />
   </div>
 
-  <section class="mt-16">
-    <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+  <section class="mt-16 border-t border-stone-200 pt-12" aria-labelledby="recent-heading">
+    <h2
+      id="recent-heading"
+      class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]"
+    >
       Zuletzt ergänzt oder aktualisiert
     </h2>
     <ul class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -61,36 +129,5 @@ const recent = [...all]
         ))
       }
     </ul>
-  </section>
-
-  <section class="mt-20">
-    <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
-      Epochen
-    </h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        ERA_ORDER.map((era) => {
-          const pages = byEra.get(era) ?? [];
-          const lead = pages[0];
-          return (
-            <a
-              href={`/geschichte/epoche/${era}`}
-              class="group flex min-h-[8rem] flex-col rounded-2xl border border-stone-200 bg-white/90 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md motion-reduce:transform-none"
-            >
-              <span class="font-sans font-semibold text-stone-950 group-hover:text-[color:var(--color-accent)]">
-                {ERA_LABELS[era]}
-              </span>
-              <span class="mt-2 line-clamp-3 flex-1 font-serif text-sm leading-relaxed text-stone-600">
-                {lead?.data.summary ??
-                  (pages.length ? `${pages.length} Beiträge` : "In Kürze")}
-              </span>
-              <span class="mt-3 text-xs font-medium text-[color:var(--color-muted)]">
-                {pages.length} {pages.length === 1 ? "Artikel" : "Artikel"} →
-              </span>
-            </a>
-          );
-        })
-      }
-    </div>
   </section>
 </BaseLayout>
