@@ -1,0 +1,74 @@
+---
+---
+
+<button
+  type="button"
+  id="pf-open"
+  class="rounded-md border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 shadow-sm transition hover:border-stone-300 hover:bg-stone-50"
+>
+  Suche
+</button>
+
+<dialog
+  id="pf-dialog"
+  class="w-[min(36rem,calc(100%-2rem))] rounded-xl border border-stone-200 bg-[color:var(--color-paper)] p-0 shadow-xl backdrop:bg-black/40"
+>
+  <div class="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+    <span class="text-sm font-semibold text-stone-900">Suche</span>
+    <button
+      type="button"
+      id="pf-close"
+      class="rounded-md px-2 py-1 text-sm text-stone-600 hover:bg-stone-100"
+    >
+      Schließen
+    </button>
+  </div>
+  <div id="pf-slot" class="min-h-[12rem] p-4"></div>
+  <p id="pf-hint" class="hidden px-4 pb-4 text-xs text-stone-500">
+    Der Suchindex wird beim Build erzeugt (<code class="rounded bg-stone-100 px-1">npm run build && npm run preview</code>).
+  </p>
+</dialog>
+
+<script is:inline>
+  (function () {
+    const dialog = document.getElementById("pf-dialog");
+    const openBtn = document.getElementById("pf-open");
+    const closeBtn = document.getElementById("pf-close");
+    const slot = document.getElementById("pf-slot");
+    const hint = document.getElementById("pf-hint");
+    var initialized = false;
+
+    async function ensurePagefind() {
+      if (initialized || !slot) return;
+      try {
+        await import("/pagefind/pagefind-ui.js");
+        var UI = window.PagefindUI;
+        if (!UI) throw new Error("PagefindUI missing");
+        slot.innerHTML = "";
+        new UI({
+          element: "#pf-slot",
+          showSubResults: true,
+        });
+        initialized = true;
+      } catch (e) {
+        hint && hint.classList.remove("hidden");
+      }
+    }
+
+    openBtn &&
+      openBtn.addEventListener("click", function () {
+        dialog && dialog.showModal();
+        void ensurePagefind();
+      });
+
+    closeBtn &&
+      closeBtn.addEventListener("click", function () {
+        dialog && dialog.close();
+      });
+
+    dialog &&
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+  })();
+</script>

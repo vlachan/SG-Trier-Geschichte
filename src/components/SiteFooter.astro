@@ -1,0 +1,26 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-stone-200 bg-white/60">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 md:flex-row md:items-start md:justify-between md:px-6">
+    <div>
+      <p class="font-semibold text-stone-900">SG Trier 1877</p>
+      <p class="mt-1 max-w-sm text-sm text-[color:var(--color-muted)]">
+        Vereinsgeschichte im Aufbau — Ergänzungen und Archivnachweise werden fortlaufend eingepflegt.
+      </p>
+    </div>
+    <div class="text-sm text-[color:var(--color-muted)]">
+      <p>© {year}</p>
+      <p class="mt-2">
+        <a href="/quellen" class="underline-offset-2 hover:underline">Literatur & Quellen</a>
+      </p>
+    </div>
+  </div>
+  <div
+    class="pointer-events-none select-none border-t border-stone-100 bg-[linear-gradient(135deg,transparent_0,transparent_46%,rgba(107,79,58,0.04)_46%,rgba(107,79,58,0.04)_54%,transparent_54%,transparent_100%)] bg-[length:14px_14px] py-6 text-center text-[10px] uppercase tracking-[0.35em] text-stone-400"
+    aria-hidden="true"
+  >
+    Schach · Trier · seit 1877
+  </div>
+</footer>

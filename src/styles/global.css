@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --color-ink: #141212;
+  --color-paper: #faf8f5;
+  --color-muted: #5c5854;
+  --color-accent: #6b4f3a;
+  --color-accent-soft: #ebe4dc;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  .prose-history {
+    font-family: var(--font-serif);
+    @apply text-[1.05rem] leading-relaxed text-stone-900 max-w-[42rem];
+  }
+
+  .prose-history h2 {
+    @apply mt-12 mb-4 text-2xl font-semibold tracking-tight text-stone-950;
+    font-family: var(--font-sans);
+  }
+
+  .prose-history h3 {
+    @apply mt-8 mb-3 text-xl font-semibold text-stone-900;
+    font-family: var(--font-sans);
+  }
+
+  .prose-history p {
+    @apply mb-4 text-stone-800;
+  }
+
+  .prose-history ul {
+    @apply mb-4 list-disc pl-6 text-stone-800;
+  }
+
+  .prose-history ol {
+    @apply mb-4 list-decimal pl-6 text-stone-800;
+  }
+
+  .prose-history blockquote {
+    @apply border-l-4 border-[color:var(--color-accent-soft)] pl-4 italic text-stone-700;
+  }
+
+  .prose-history table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .prose-history th,
+  .prose-history td {
+    @apply border border-stone-300 px-3 py-2 text-left align-top;
+  }
+
+  .prose-history th {
+    @apply bg-stone-100 font-semibold text-stone-900;
+    font-family: var(--font-sans);
+  }
+}

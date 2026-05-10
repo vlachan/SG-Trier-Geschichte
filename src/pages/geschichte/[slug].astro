@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EraNav from "../../components/EraNav.astro";
+import { getCollection, render } from "astro:content";
+import { ERA_LABELS } from "../../lib/eras";
+import { neighborsInEra, relatedEntries, sortHistoryEntries } from "../../lib/nav";
+
+export async function getStaticPaths() {
+  const items = await getCollection("history");
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const all = sortHistoryEntries(await getCollection("history"));
+const { prev, next } = neighborsInEra(all, entry);
+const related = relatedEntries(all, entry);
+
+const title = `${entry.data.title} — SG Trier 1877`;
+---
+
+<BaseLayout title={title} description={entry.data.summary}>
+  <nav class="text-sm text-[color:var(--color-muted)]" aria-label="Brotkrumen">
+    <a href="/" class="hover:underline">Start</a>
+    <span aria-hidden="true"> / </span>
+    <a href="/geschichte" class="hover:underline">Geschichte</a>
+    <span aria-hidden="true"> / </span>
+    <a href={`/geschichte/epoche/${entry.data.era}`} class="hover:underline">
+      {ERA_LABELS[entry.data.era] ?? entry.data.era}
+    </a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">{entry.data.title}</span>
+  </nav>
+
+  <p class="lg:hidden">
+    <a
+      href={`/geschichte/epoche/${entry.data.era}`}
+      class="text-sm font-medium text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+    >
+      Weitere Artikel: {ERA_LABELS[entry.data.era] ?? entry.data.era} →
+    </a>
+  </p>
+
+  <div class="mt-6 lg:mt-8 lg:flex lg:gap-12">
+    <aside class="mb-10 hidden shrink-0 lg:block lg:w-56">
+      <EraNav currentEra={entry.data.era} />
+    </aside>
+
+    <article class="min-w-0 flex-1">
+      <header class="border-b border-stone-200 pb-8">
+        <p class="text-sm font-medium text-[color:var(--color-accent)]">
+          {ERA_LABELS[entry.data.era] ?? entry.data.era}
+        </p>
+        <h1 class="mt-2 font-sans text-3xl font-semibold tracking-tight text-stone-950 md:text-4xl">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 font-serif text-lg text-stone-700">{entry.data.summary}</p>
+        <p class="mt-4 text-sm text-[color:var(--color-muted)]">
+          Zuletzt aktualisiert: {entry.data.updated}
+          {entry.data.publishedAt ? ` · Erstpublikation: ${entry.data.publishedAt}` : ""}
+        </p>
+      </header>
+
+      <div class="prose-history mt-10">
+        <Content />
+      </div>
+
+      <nav
+        class="mt-14 flex flex-col gap-4 border-t border-stone-200 pt-8 text-sm sm:flex-row sm:justify-between"
+        aria-label="Weiterlesen in dieser Epoche"
+      >
+        {
+          prev ? (
+            <a
+              href={`/geschichte/${prev.id}`}
+              class="rounded-lg border border-stone-200 bg-white px-4 py-3 font-medium text-stone-800 transition hover:border-stone-300"
+            >
+              ← {prev.data.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a
+              href={`/geschichte/${next.id}`}
+              class="rounded-lg border border-stone-200 bg-white px-4 py-3 text-right font-medium text-stone-800 transition hover:border-stone-300"
+            >
+              {next.data.title} →
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </nav>
+
+      {
+        related.length > 0 && (
+          <section class="mt-12 rounded-xl border border-stone-200 bg-white/90 p-6">
+            <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+              Verwandte Artikel
+            </h2>
+            <ul class="mt-4 space-y-2 font-serif">
+              {related.map((r) => (
+                <li>
+                  <a class="text-[color:var(--color-accent)] underline-offset-2 hover:underline" href={`/geschichte/${r.id}`}>
+                    {r.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>

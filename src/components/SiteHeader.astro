@@ -1,0 +1,33 @@
+---
+import SearchToggle from "./SearchToggle.astro";
+
+const links = [
+  { href: "/", label: "Start" },
+  { href: "/geschichte", label: "Geschichte" },
+  { href: "/quellen", label: "Literatur" },
+];
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-stone-200/80 bg-[color:var(--color-paper)]/95 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+    <a href="/" class="group flex flex-col leading-tight transition hover:opacity-90">
+      <span class="font-semibold tracking-tight text-stone-900">SG Trier 1877</span>
+      <span class="text-xs text-[color:var(--color-muted)]">Vereinsgeschichte</span>
+    </a>
+    <nav class="flex items-center gap-1 md:gap-4" aria-label="Hauptnavigation">
+      {
+        links.map(({ href, label }) => (
+          <a
+            href={href}
+            class="rounded-md px-2 py-1.5 text-sm font-medium text-stone-700 transition hover:bg-stone-100 hover:text-stone-950 md:px-3"
+          >
+            {label}
+          </a>
+        ))
+      }
+      <SearchToggle />
+    </nav>
+  </div>
+</header>

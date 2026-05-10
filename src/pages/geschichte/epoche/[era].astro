@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { ERA_ORDER, ERA_LABELS, eraLabel } from "../../../lib/eras";
+import { sortHistoryEntries } from "../../../lib/nav";
+
+export async function getStaticPaths() {
+  return ERA_ORDER.map((era) => ({ params: { era } }));
+}
+
+const { era } = Astro.params;
+const all = sortHistoryEntries(await getCollection("history"));
+const pages = all.filter((e) => e.data.era === era);
+
+if (!era || !ERA_ORDER.includes(era as (typeof ERA_ORDER)[number])) {
+  return Astro.redirect("/geschichte");
+}
+
+const title = eraLabel(era);
+---
+
+<BaseLayout title={`${title} — Geschichte`} description={`Artikel zur Epoche „${title}“.`}>
+  <nav class="text-sm text-[color:var(--color-muted)]">
+    <a href="/" class="hover:underline">Start</a>
+    <span aria-hidden="true"> / </span>
+    <a href="/geschichte" class="hover:underline">Geschichte</a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">{title}</span>
+  </nav>
+
+  <h1 class="mt-6 font-sans text-3xl font-semibold tracking-tight text-stone-950">{title}</h1>
+
+  <ul class="mt-8 space-y-4">
+    {
+      pages.map((e) => (
+        <li class="rounded-xl border border-stone-200 bg-white/90 p-5 shadow-sm">
+          <a
+            href={`/geschichte/${e.id}`}
+            class="font-serif text-lg font-medium text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+          >
+            {e.data.title}
+          </a>
+          <p class="mt-2 font-serif text-sm leading-relaxed text-stone-700">{e.data.summary}</p>
+          <p class="mt-2 text-xs text-[color:var(--color-muted)]">
+            Aktualisiert {e.data.updated}
+            {e.data.tags?.length ? ` · ${e.data.tags.join(", ")}` : ""}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {pages.length === 0 && <p class="mt-8 font-serif text-stone-600">Für diese Epoche liegen noch keine Artikel vor.</p>}
+</BaseLayout>

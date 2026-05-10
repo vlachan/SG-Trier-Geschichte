@@ -1,0 +1,32 @@
+---
+import { ERA_ORDER, ERA_LABELS } from "../lib/eras";
+
+interface Props {
+  currentEra?: string;
+}
+
+const { currentEra } = Astro.props;
+---
+
+<nav aria-label="Epochen" class="sticky top-24 space-y-3 text-sm">
+  <p class="font-semibold text-stone-900">Epochen</p>
+  <ul class="space-y-1 border-l border-stone-200">
+    {
+      ERA_ORDER.map((id) => (
+        <li>
+          <a
+            href={`/geschichte/epoche/${id}`}
+            class:list={[
+              "block border-l-2 py-1 pl-3 -ml-px transition hover:text-[color:var(--color-accent)]",
+              currentEra === id
+                ? "border-[color:var(--color-accent)] font-semibold text-stone-950"
+                : "border-transparent text-stone-600 hover:border-stone-300",
+            ]}
+          >
+            {ERA_LABELS[id]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SourceDisclaimer from "../components/SourceDisclaimer.astro";
+import { getCollection } from "astro:content";
+import { ERA_ORDER, ERA_LABELS } from "../lib/eras";
+import { sortHistoryEntries } from "../lib/nav";
+
+const all = sortHistoryEntries(await getCollection("history"));
+const byEra = new Map<string, typeof all>();
+for (const id of ERA_ORDER) byEra.set(id, []);
+for (const e of all) {
+  const list = byEra.get(e.data.era);
+  if (list) list.push(e);
+}
+const recent = [...all]
+  .sort((a, b) => (a.data.updated < b.data.updated ? 1 : -1))
+  .slice(0, 6);
+---
+
+<BaseLayout
+  title="SG Trier 1877 — Vereinsgeschichte"
+  description="Belegter Forschungsstand zur Schachgeschichte der SG Trier 1877 — erweiterbar wie ein Archiv."
+>
+  <section class="max-w-3xl">
+    <p class="font-serif text-lg text-[color:var(--color-muted)] md:text-xl">
+      Schach in Trier — dokumentiert, quellenbasiert, mit Blick auf 150 Jahre Traditionslinie (2027).
+    </p>
+    <h1 class="mt-6 font-sans text-4xl font-semibold tracking-tight text-stone-950 md:text-5xl">
+      Vereinsgeschichte
+    </h1>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-stone-800">
+      Diese Sammlung wächst stetig: Epochen, Personen, Quellen und offene Forschungsfragen — im Stil eines
+      Lesewikis, mit klaren Belegen und Raum für Ergänzungen aus Archiv und Vereinsarbeit.
+    </p>
+  </section>
+
+  <div class="mt-10 max-w-3xl">
+    <SourceDisclaimer />
+  </div>
+
+  <section class="mt-16">
+    <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+      Zuletzt ergänzt oder aktualisiert
+    </h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      {
+        recent.map((e) => (
+          <li>
+            <a
+              href={`/geschichte/${e.id}`}
+              class="group flex flex-col rounded-xl border border-stone-200 bg-white/90 px-4 py-3 shadow-sm transition hover:border-[color:var(--color-accent-soft)] hover:shadow-md"
+            >
+              <span class="font-medium text-stone-900 group-hover:text-[color:var(--color-accent)]">
+                {e.data.title}
+              </span>
+              <span class="mt-1 text-xs text-[color:var(--color-muted)]">
+                Stand {e.data.updated} · {ERA_LABELS[e.data.era] ?? e.data.era}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-20">
+    <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+      Epochen
+    </h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ERA_ORDER.map((era) => {
+          const pages = byEra.get(era) ?? [];
+          const lead = pages[0];
+          return (
+            <a
+              href={`/geschichte/epoche/${era}`}
+              class="group flex min-h-[8rem] flex-col rounded-2xl border border-stone-200 bg-white/90 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md motion-reduce:transform-none"
+            >
+              <span class="font-sans font-semibold text-stone-950 group-hover:text-[color:var(--color-accent)]">
+                {ERA_LABELS[era]}
+              </span>
+              <span class="mt-2 line-clamp-3 flex-1 font-serif text-sm leading-relaxed text-stone-600">
+                {lead?.data.summary ??
+                  (pages.length ? `${pages.length} Beiträge` : "In Kürze")}
+              </span>
+              <span class="mt-3 text-xs font-medium text-[color:var(--color-muted)]">
+                {pages.length} {pages.length === 1 ? "Artikel" : "Artikel"} →
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>
