@@ -23,7 +23,6 @@ const recent = [...all]
   title="SG Trier 1877 — Vereinsgeschichte"
   description="Belegter Forschungsstand zur Schachgeschichte der SG Trier 1877 — erweiterbar wie ein Archiv."
 >
-  <!-- Kompakter Einstieg: sofort zur Chronologie scrollen -->
   <section class="max-w-3xl">
     <p class="font-serif text-lg text-[color:var(--color-muted)] md:text-xl">
       Schach in Trier — dokumentiert und quellenbasiert.
@@ -32,7 +31,7 @@ const recent = [...all]
       Vereinsgeschichte
     </h1>
     <p class="mt-3 max-w-2xl font-serif leading-relaxed text-stone-700">
-      Unten steht die <strong class="font-semibold text-stone-900">Chronologie</strong> — dort kommst du mit einem Klick zum Fließtext. Darunter: Themen nach Epochen (erster Klick = Hauptartikel).
+      Chronologie und Epochen unten; innerhalb jedes Artikels führt der Lesepfad am Ende chronologisch weiter.
     </p>
     <p class="mt-4">
       <a
@@ -45,20 +44,17 @@ const recent = [...all]
     </p>
   </section>
 
-  <div class="mt-14 md:mt-20">
+  <div class="mt-12 md:mt-16">
     <ChronologyTimeline events={TIMELINE_EVENTS} />
   </div>
 
-  <section class="mt-20 md:mt-24" aria-labelledby="themen-heading">
+  <section class="mt-16 md:mt-20" aria-labelledby="themen-heading">
     <h2
       id="themen-heading"
       class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]"
     >
-      Weitere Themen & Epochen
+      Epochen & Themen
     </h2>
-    <p class="mt-2 max-w-2xl font-serif text-sm text-stone-600">
-      Karte anklicken öffnet den <strong class="text-stone-800">Hauptartikel</strong> dieser Rubrik (nicht nur eine Zwischenliste).
-    </p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         ERA_ORDER.map((era) => {
@@ -79,7 +75,7 @@ const recent = [...all]
                   {lead?.data.summary ?? "Artikel folgen."}
                 </span>
                 <span class="mt-4 text-sm font-semibold text-[color:var(--color-accent)]">
-                  {lead ? "Text lesen →" : "Übersicht →"}
+                  {lead ? "Öffnen →" : "Übersicht →"}
                 </span>
               </a>
               {moreCount > 0 && (
