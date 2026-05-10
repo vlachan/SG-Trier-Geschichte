@@ -20,9 +20,9 @@ npm run preview      # Vorschau des Builds (Suche testen)
 3. Fußnoten im Text mit der Komponente `<Cite n={8} />` (Import oben in der MDX-Datei: `import Cite from "../../components/Cite.astro"`).
 4. Neue Literaturkürzel in `src/data/references.json` ergänzen.
 
-## Keystatic / CMS
+## CMS / Redaktion
 
-Für browserbasierte Bearbeitung war **Keystatic** vorgesehen; das Paket ist als Dependency installiert, die Integration ist hier noch nicht verdrahtet (kompatibel mit Astro 5 bei Bedarf nachziehen). Bis dahin: MDX direkt im Editor oder über Pull Requests pflegen.
+Browser-CMS (**Keystatic** u. ä.) kann später ergänzt werden (Astro 5 hat gegenüber Astro 6 noch breitere Tool-Unterstützung). Aktuell: **MDX direkt bearbeiten** oder per Pull Request — stabil und gut nachvollziehbar.
 
 ## Rechtliches
 
