@@ -3,11 +3,19 @@
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
-  --color-ink: #141212;
-  --color-paper: #faf8f5;
-  --color-muted: #5c5854;
-  --color-accent: #6b4f3a;
-  --color-accent-soft: #ebe4dc;
+  --color-ink: #1c1917;
+  --color-paper: #fffbf7;
+  --color-muted: #6f665e;
+  /* Warm terrakotta — klar als Link erkennbar, nicht grell */
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-accent-soft: #ffedd5;
+  --color-accent-muted: rgba(194, 65, 12, 0.14);
+  /* Zweite sanfte Tonlage für Flächen & Verläufe */
+  --color-tint-teal: #ecfdf5;
+  --color-tint-sky: #f0f9ff;
+  --color-border: #ead9cb;
+  --color-quote-border: #5eead4;
 }
 
 @layer base {
@@ -52,20 +60,114 @@
   }
 
   .prose-history blockquote {
-    @apply border-l-4 border-[color:var(--color-accent-soft)] pl-4 italic text-stone-700;
+    @apply border-l-4 pl-4 italic text-stone-700;
+    border-left-color: color-mix(in srgb, var(--color-quote-border) 65%, var(--color-accent-soft));
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-tint-teal) 55%, transparent),
+      transparent 68%
+    );
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  /* Fließtext & MDX: Links immer als solche erkennbar */
+  .prose-history :where(a) {
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: underline solid;
+    text-decoration-thickness: 0.11em;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 52%, transparent);
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .prose-history :where(a:hover) {
+    color: var(--color-accent-hover);
+    text-decoration-color: color-mix(in srgb, var(--color-accent-hover) 72%, transparent);
+  }
+
+  .prose-history a[href*="quellen#ref-"] {
+    font-size: 0.72em;
+    font-weight: 600;
+    vertical-align: super;
+    text-decoration: none;
+    color: var(--color-accent);
+  }
+
+  .prose-history a[href*="quellen#ref-"]:hover {
+    text-decoration: underline;
+    color: var(--color-accent-hover);
   }
 
   .prose-history table {
     @apply w-full border-collapse text-sm;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .prose-history th,
   .prose-history td {
-    @apply border border-stone-300 px-3 py-2 text-left align-top;
+    @apply border px-3 py-2 text-left align-top;
+    border-color: color-mix(in srgb, var(--color-border) 85%, transparent);
   }
 
   .prose-history th {
-    @apply bg-stone-100 font-semibold text-stone-900;
+    @apply font-semibold text-stone-900;
     font-family: var(--font-sans);
+    background: color-mix(in srgb, var(--color-accent-soft) 45%, var(--color-tint-sky));
+  }
+}
+
+@layer components {
+  /** Einheitliche „echte“ Links (Unterstreichung sichtbar, nicht nur bei Hover) */
+  .link-accent {
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: underline solid;
+    text-decoration-thickness: 0.11em;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 52%, transparent);
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .link-accent:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: color-mix(in srgb, var(--color-accent-hover) 72%, transparent);
+  }
+
+  /** Navigation: dezente Linkfarbe, Hover mit Tönung */
+  .nav-link {
+    @apply rounded-md px-2.5 py-2 text-base font-semibold transition-colors md:px-3.5;
+    color: var(--color-ink);
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  /** Brotkrumen & sekundäre Zeilen — unterstrichen, zurückhaltender als Fließtext-Links */
+  .link-subtle {
+    color: var(--color-muted);
+    font-weight: 500;
+    text-decoration: underline solid;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .link-subtle:hover {
+    color: var(--color-accent);
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 58%, transparent);
   }
 }

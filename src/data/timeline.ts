@@ -9,7 +9,7 @@ export type TimelineEvent = {
 export const TIMELINE_EVENTS: TimelineEvent[] = [
   {
     year: "vor 1877",
-    title: "Szene · Heydebrandt",
+    title: "Szene vor dem Verein",
     href: "/geschichte/vorgeschichte",
   },
   {
@@ -20,7 +20,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   {
     year: "1879",
     title: "Erste DSB-Mitglieder",
-    href: "/geschichte/gruendung-1877",
+    href: "/geschichte/gruendung-1877#erste-dsb-mitglieder",
   },
   {
     year: "1905–15",
@@ -35,11 +35,11 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   {
     year: "1972",
     title: "Fusion mit Turm",
-    href: "/geschichte/fusionen-heute",
+    href: "/geschichte/fusionen-heute#fusion-1972",
   },
   {
     year: "2008",
     title: "SG Trier 1877 heute",
-    href: "/geschichte/fusionen-heute",
+    href: "/geschichte/fusionen-heute#sg-trier-2008",
   },
 ];

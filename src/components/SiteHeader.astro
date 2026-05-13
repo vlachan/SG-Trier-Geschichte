@@ -1,27 +1,52 @@
 ---
 import SearchToggle from "./SearchToggle.astro";
+import { withBase } from "../lib/paths";
 
 const links = [
-  { href: "/", label: "Start" },
-  { href: "/geschichte", label: "Geschichte" },
-  { href: "/quellen", label: "Literatur" },
+  { href: withBase("/"), label: "Start" },
+  { href: withBase("/geschichte"), label: "Geschichte" },
+  { href: withBase("/aktuelles"), label: "Aktuelles" },
+  { href: withBase("/traditionsgraph"), label: "Traditionsgraph" },
+  { href: withBase("/quellen"), label: "Literatur" },
 ];
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-stone-200/80 bg-[color:var(--color-paper)]/95 backdrop-blur-md"
+  class="sticky top-0 z-40 border-b border-[color:var(--color-border)]/90 bg-[color:var(--color-paper)]/95 backdrop-blur-md"
+  data-pagefind-ignore
 >
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-    <a href="/" class="group flex flex-col leading-tight transition hover:opacity-90">
-      <span class="font-semibold tracking-tight text-stone-900">SG Trier 1877</span>
-      <span class="text-xs text-[color:var(--color-muted)]">Vereinsgeschichte</span>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-6 md:py-5">
+    <a
+      href={withBase("/")}
+      class="group flex min-w-0 items-center gap-3 md:gap-4 transition hover:opacity-90"
+      aria-label="Zur Startseite — SG Trier 1877 Vereinsgeschichte"
+    >
+      <span
+        class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-stone-200/90 md:h-[4.25rem] md:w-[4.25rem]"
+        aria-hidden="true"
+      >
+        <img
+          src={withBase("/images/logo-sg-trier-official.jpg")}
+          alt=""
+          width="72"
+          height="72"
+          class="max-h-full max-w-full object-contain"
+          decoding="async"
+        />
+      </span>
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="text-[1.05rem] font-bold tracking-tight text-stone-900 group-hover:text-[color:var(--color-accent)] md:text-lg">
+          SG Trier 1877
+        </span>
+        <span class="text-xs font-medium text-[color:var(--color-muted)] md:text-sm">Vereinsgeschichte</span>
+      </span>
     </a>
-    <nav class="flex items-center gap-1 md:gap-4" aria-label="Hauptnavigation">
+    <nav class="flex items-center gap-0.5 md:gap-3" aria-label="Hauptnavigation">
       {
         links.map(({ href, label }) => (
           <a
             href={href}
-            class="rounded-md px-2 py-1.5 text-sm font-medium text-stone-700 transition hover:bg-stone-100 hover:text-stone-950 md:px-3"
+            class="nav-link"
           >
             {label}
           </a>

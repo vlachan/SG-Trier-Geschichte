@@ -1,8 +1,9 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { ERA_ORDER, ERA_LABELS, eraLabel } from "../../../lib/eras";
-import { sortHistoryEntries } from "../../../lib/nav";
+import { ERA_ORDER, eraLabel } from "../../lib/eras";
+import { sortHistoryEntries } from "../../lib/nav";
+import { withBase } from "../../lib/paths";
 
 export async function getStaticPaths() {
   return ERA_ORDER.map((era) => ({ params: { era } }));
@@ -13,7 +14,7 @@ const all = sortHistoryEntries(await getCollection("history"));
 const pages = all.filter((e) => e.data.era === era);
 
 if (!era || !ERA_ORDER.includes(era as (typeof ERA_ORDER)[number])) {
-  return Astro.redirect("/geschichte");
+  return Astro.redirect(withBase("/geschichte"));
 }
 
 const title = eraLabel(era);
@@ -21,9 +22,9 @@ const title = eraLabel(era);
 
 <BaseLayout title={`${title} — Geschichte`} description={`Artikel zur Epoche „${title}“.`}>
   <nav class="text-sm text-[color:var(--color-muted)]">
-    <a href="/" class="hover:underline">Start</a>
+    <a href={withBase("/")} class="link-subtle">Start</a>
     <span aria-hidden="true"> / </span>
-    <a href="/geschichte" class="hover:underline">Geschichte</a>
+    <a href={withBase("/geschichte")} class="link-subtle">Geschichte</a>
     <span aria-hidden="true"> / </span>
     <span class="text-stone-800">{title}</span>
   </nav>
@@ -33,10 +34,10 @@ const title = eraLabel(era);
   <ul class="mt-8 space-y-4">
     {
       pages.map((e) => (
-        <li class="rounded-xl border border-stone-200 bg-white/90 p-5 shadow-sm">
+        <li class="rounded-xl border border-[color:var(--color-border)] bg-white/90 p-5 shadow-sm transition hover:border-[color:var(--color-accent-muted)]">
           <a
-            href={`/geschichte/${e.id}`}
-            class="font-serif text-lg font-medium text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+            href={withBase(`/geschichte/${e.id}`)}
+            class="link-accent font-serif text-lg"
           >
             {e.data.title}
           </a>

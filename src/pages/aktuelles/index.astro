@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "../../lib/paths";
+
+const entries = await getCollection("aktuell");
+
+function sortStamp(e: (typeof entries)[0]): string {
+  return e.data.sortDate ?? e.data.date;
+}
+
+const sorted = [...entries].sort((a, b) => {
+  const sa = sortStamp(a);
+  const sb = sortStamp(b);
+  if (sa !== sb) return sb.localeCompare(sa);
+  return b.data.order - a.data.order;
+});
+
+const byYear = new Map<number, typeof sorted>();
+for (const e of sorted) {
+  const y = e.data.year;
+  const list = byYear.get(y) ?? [];
+  list.push(e);
+  byYear.set(y, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Aktuelles — SG Trier 1877"
+  description="Berichte und Fotos aus dem Vereinsleben — ergänzend zur Vereinswebsite, für die Archivgeschichte."
+>
+  <nav class="text-sm text-[color:var(--color-muted)]" aria-label="Brotkrumen">
+    <a href={withBase("/")} class="link-subtle">Start</a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">Aktuelles</span>
+  </nav>
+
+  <header class="mt-6 max-w-3xl">
+    <h1 class="font-sans text-3xl font-semibold tracking-tight text-stone-950 md:text-4xl">Aktuelles</h1>
+    <p class="mt-4 font-serif leading-relaxed text-stone-700">
+      Meldungen mit <strong class="font-semibold text-stone-800">Text und Fotos</strong> aus dem Vereinsleben — ergänzend zur
+      Vereinswebsite und für die Archivgeschichte.
+    </p>
+  </header>
+
+  <div class="mt-12 space-y-14">
+    {
+      years.map((year) => (
+        <section aria-labelledby={`y-${year}`}>
+          <h2 id={`y-${year}`} class="font-sans text-xl font-semibold text-stone-900">
+            {year}
+          </h2>
+          <ul class="mt-5 space-y-8">
+            {(byYear.get(year) ?? []).map((item) => (
+              <li class="rounded-xl border border-[color:var(--color-border)] bg-gradient-to-br from-white to-[color:var(--color-tint-teal)]/20 p-0 shadow-sm overflow-hidden">
+                <a href={withBase(`/aktuelles/${item.id}`)} class="group flex flex-col gap-0 sm:flex-row sm:items-stretch">
+                    {item.data.heroImage ? (
+                      <div class="w-full shrink-0 bg-stone-100 sm:w-56 md:w-64 sm:shrink-0">
+                        <img
+                          src={item.data.heroImage.startsWith("/") ? withBase(item.data.heroImage) : item.data.heroImage}
+                          alt={item.data.heroAlt ?? ""}
+                          class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:brightness-[0.97] sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:max-w-none"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div class="hidden h-32 shrink-0 sm:block sm:w-48 sm:bg-[color:var(--color-accent-soft)]/40" aria-hidden="true" />
+                    )}
+                    <div class="min-w-0 flex-1 basis-0 p-5 sm:p-6">
+                      <p class="font-sans text-xs font-semibold uppercase tracking-wide text-[color:var(--color-muted)]">
+                        {item.data.date}
+                      </p>
+                      <h3 class="mt-2 font-sans text-lg font-semibold text-stone-950 group-hover:text-[color:var(--color-accent)]">
+                        {item.data.title}
+                      </h3>
+                      <p class="mt-3 font-serif text-sm leading-relaxed text-stone-700">{item.data.summary}</p>
+                      <span class="mt-4 inline-block text-sm font-medium text-[color:var(--color-accent)]">Weiterlesen →</span>
+                    </div>
+                </a>
+                {item.data.originalUrl ? (
+                  <p class="border-t border-[color:var(--color-border)]/70 bg-white/50 px-5 py-2 text-xs text-[color:var(--color-muted)] sm:px-6">
+                    Auch auf der Vereinswebsite:{" "}
+                    <a
+                      href={item.data.originalUrl}
+                      class="link-subtle"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Original öffnen
+                    </a>
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  {years.length === 0 && (
+    <p class="mt-10 font-serif text-stone-600">Aktuell sind hier noch keine Meldungen eingestellt.</p>
+  )}
+</BaseLayout>

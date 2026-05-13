@@ -1,0 +1,254 @@
+---
+/** Ausführlicher Fusionsgraph — Knoten verlinken auf Geschichtsartikel; Erläuterung im Anschluss. */
+import { withBase } from "../lib/paths";
+
+const U = {
+  gruendung: withBase("/geschichte/gruendung-1877"),
+  fusionen: withBase("/geschichte/fusionen-heute"),
+  nachkrieg: withBase("/geschichte/nachkrieg-1945"),
+  mosella: withBase("/geschichte/mosella"),
+  vereinslandschaft: withBase("/geschichte/vereinslandschaft-1920er"),
+  stammbaum: withBase("/geschichte/stammbaum-rlp"),
+};
+---
+
+<section class="mx-auto max-w-5xl" aria-labelledby="graph-heading-vis">
+  <h2 id="graph-heading-vis" class="font-sans text-lg font-semibold text-stone-900 md:text-xl">
+    Traditionsgraph: Hauptlinie, Parallelvereine, Zuflüsse
+  </h2>
+  <p class="mt-2 max-w-3xl font-serif text-sm leading-relaxed text-[color:var(--color-muted)]">
+    Jeder farbige Kasten und die Beschriftungen an den Zuführungen sind klickbar und führen zum passenden Artikel.
+  </p>
+
+  <figure
+    class="mt-6 overflow-x-auto rounded-2xl border border-[color:var(--color-border)] bg-gradient-to-br from-white via-[color:var(--color-paper)] to-[color:var(--color-tint-teal)]/25 px-3 py-6 shadow-sm md:px-6"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1080 500"
+      class="graph-svg mx-auto h-auto min-w-[720px] w-full max-w-[1080px]"
+      role="img"
+      aria-labelledby="svg-title svg-desc"
+    >
+      <title id="svg-title">Traditionslinie der SG Trier 1877 — Fusionen und Parallelvereine</title>
+      <desc id="svg-desc">
+        Hauptlinie von SK 1877 über Schachgesellschaft und SG Turm zur SG Trier 1877; parallele Mosella-Linie; Zuführungen SC
+        Trier-Süd, Turm West und späterer SC Trier-Süd.
+      </desc>
+
+      <defs>
+        <marker id="tg-arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"></path>
+        </marker>
+        <marker id="tg-arr-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#0d9488"></path>
+        </marker>
+        <marker id="tg-arr-hot" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"></path>
+        </marker>
+      </defs>
+
+      <text x="540" y="28" text-anchor="middle" fill="#44403c" font-family="system-ui,sans-serif" font-size="13px" font-weight="600">
+        Hauptlinie (Fusionen über Jahrzehnte)
+      </text>
+
+      <!-- Hauptpfeile -->
+      <line x1="176" y1="82" x2="224" y2="82" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#tg-arr)"></line>
+      <line x1="372" y1="82" x2="420" y2="82" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#tg-arr)"></line>
+      <line x1="568" y1="82" x2="616" y2="82" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#tg-arr)"></line>
+      <line x1="764" y1="82" x2="832" y2="82" stroke="#c2410c" stroke-width="3" marker-end="url(#tg-arr-hot)"></line>
+
+      <!-- Mosella: Kurve links außen, ohne Kreuzung mit der Süd-Zuführung -->
+      <path
+        d="M 156 172 L 156 125 L 228 98 L 296 108"
+        fill="none"
+        stroke="#a855f7"
+        stroke-width="1.75"
+        stroke-dasharray="5 4"
+        opacity="0.9"></path>
+      <text x="118" y="128" fill="#7c3aed" font-family="system-ui,sans-serif" font-size="9px">Konkurrenz · eigene Öffentlichkeit</text>
+
+      <!-- Zuführungen: treppenförmig, Endpunkte an Kastenunterkanten -->
+      <path
+        d="M 300 392 L 300 118"
+        fill="none"
+        stroke="#0d9488"
+        stroke-width="2"
+        stroke-dasharray="7 5"
+        marker-end="url(#tg-arr-teal)"></path>
+      <path d="M 496 392 L 496 118" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#tg-arr-teal)"></path>
+      <path
+        d="M 692 392 L 692 118"
+        fill="none"
+        stroke="#0d9488"
+        stroke-width="2"
+        stroke-dasharray="6 5"
+        marker-end="url(#tg-arr-teal)"></path>
+
+      <!-- Kästen Hauptlinie -->
+      <a href={U.gruendung} class="graph-node" aria-label="Artikel: Gründung SK 1877">
+        <rect x="32" y="54" width="144" height="58" rx="9" fill="#fff7ed" stroke="#57534e" stroke-width="2"></rect>
+        <text x="104" y="80" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="13px" font-weight="600">
+          SK 1877
+        </text>
+        <text x="104" y="98" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="10px">
+          Hunger-Klub · April 1877
+        </text>
+      </a>
+
+      <a href={U.fusionen} class="graph-node" aria-label="Artikel: Fusionen bis heute — Schachgesellschaft">
+        <rect x="228" y="54" width="144" height="58" rx="9" fill="#fff7ed" stroke="#57534e" stroke-width="2"></rect>
+        <text x="300" y="78" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="12px" font-weight="600">
+          Schachges. 1877
+        </text>
+        <text x="300" y="94" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">+ SC Süd (1927)</text>
+        <text x="300" y="106" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">Namensfolge</text>
+      </a>
+
+      <a href={U.nachkrieg} class="graph-node" aria-label="Artikel: Nachkrieg bis 1972 — SG Turm">
+        <rect x="424" y="54" width="144" height="58" rx="9" fill="#fff7ed" stroke="#57534e" stroke-width="2"></rect>
+        <text x="496" y="78" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="12px" font-weight="600">
+          SG „Turm“ / Turm 1877
+        </text>
+        <text x="496" y="94" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">Turm West · 1972</text>
+        <text x="496" y="106" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">Fusion SK + Süd</text>
+      </a>
+
+      <a href={U.fusionen} class="graph-node" aria-label="Artikel: Fusionen bis heute — SG Trier 1877">
+        <rect x="620" y="54" width="144" height="58" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="2.75"></rect>
+        <text x="692" y="78" text-anchor="middle" fill="#1c1917" font-family="system-ui,sans-serif" font-size="12px" font-weight="600">
+          SG Trier 1877
+        </text>
+        <text x="692" y="94" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="10px">2008 · heutiger Name</text>
+        <text x="692" y="106" text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">+ SC Süd (neu)</text>
+      </a>
+
+      <!-- Parallelverein -->
+      <text x="32" y="162" fill="#57534e" font-family="system-ui,sans-serif" font-size="11px" font-weight="600">
+        Parallelität im frühen 20. Jh.
+      </text>
+
+      <a href={U.mosella} class="graph-node" aria-label="Artikel: Mosella und Triersche SG">
+        <rect x="32" y="172" width="248" height="62" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"></rect>
+        <text x="156" y="198" text-anchor="middle" fill="#4c1d95" font-family="system-ui,sans-serif" font-size="12px" font-weight="600">
+          Mosella / „Neue Triersche SG“
+        </text>
+        <text x="156" y="216" text-anchor="middle" fill="#6b21a8" font-family="system-ui,sans-serif" font-size="10px">
+          eigener Vereinszweig · zeitweise parallel zum SK 1877
+        </text>
+      </a>
+
+      <!-- Stammbaum-Kachel -->
+      <a href={U.stammbaum} class="graph-node" aria-label="Artikel: Stammbaum Rheinland-Pfalz">
+        <rect x="808" y="172" width="240" height="62" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="2"></rect>
+        <text x="928" y="198" text-anchor="middle" fill="#155e75" font-family="system-ui,sans-serif" font-size="12px" font-weight="600">
+          Stammbaum &amp; Tabellen RLP
+        </text>
+        <text x="928" y="216" text-anchor="middle" fill="#0e7490" font-family="system-ui,sans-serif" font-size="10px">
+          Einordnung aller Trierchen Vereinsformen
+        </text>
+      </a>
+
+      <!-- Beschriftungen Zuführungen: eigene x-Positionen + mehrzeilig, damit keine horizontalen Überlappungen -->
+      <a href={U.vereinslandschaft} class="graph-node" aria-label="Artikel: Vereinslandschaft 1920er–30er — SC Trier-Süd 1927">
+        <text x="300" y="408" text-anchor="middle" fill="#0f766e" font-family="system-ui,sans-serif" font-size="11px" font-weight="600">
+          SC Trier-Süd (ab 1927)
+        </text>
+        <text text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">
+          <tspan x="300" y="424">Nach Hungers Tod · Fusion</tspan>
+          <tspan x="300" y="436">in die Schachgesellschaft</tspan>
+        </text>
+      </a>
+
+      <a href={U.vereinslandschaft} class="graph-node" aria-label="Artikel: Turm West und Vereinslandschaft">
+        <text x="496" y="408" text-anchor="middle" fill="#0f766e" font-family="system-ui,sans-serif" font-size="11px" font-weight="600">
+          Turm West (1928)
+        </text>
+        <text text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">
+          <tspan x="496" y="424">Einbezug in die Turm-Linie</tspan>
+          <tspan x="496" y="436">u. Spielgemeinschaften</tspan>
+        </text>
+      </a>
+
+      <a href={U.fusionen} class="graph-node" aria-label="Artikel: Fusionen — SC Trier-Süd neu">
+        <text x="692" y="408" text-anchor="middle" fill="#0f766e" font-family="system-ui,sans-serif" font-size="11px" font-weight="600">
+          SC Trier-Süd (neu)
+        </text>
+        <text text-anchor="middle" fill="#57534e" font-family="system-ui,sans-serif" font-size="9px">
+          <tspan x="692" y="424">spätere Fusion · mündet</tspan>
+          <tspan x="692" y="436">in die heutige SG Trier</tspan>
+        </text>
+      </a>
+
+      <text x="540" y="478" text-anchor="middle" fill="#78716c" font-family="system-ui,sans-serif" font-size="10px">
+        Einzelheiten, Jahresangaben und Quellen: in den verlinkten Artikeln nachlesen.
+      </text>
+    </svg>
+
+    <figcaption class="mt-6 space-y-4 font-serif text-sm leading-relaxed text-[color:var(--color-muted)]">
+      <p>
+        <strong class="text-stone-800">Lesepfad:</strong>
+        <a href={U.gruendung} class="link-accent">Gründung 1877</a> ·
+        <a href={U.fusionen} class="link-accent">Fusionen bis heute</a> ·
+        <a href={U.nachkrieg} class="link-accent">Nachkrieg bis 1972</a> ·
+        <a href={U.mosella} class="link-accent">Mosella / Triersche SG</a> ·
+        <a href={U.vereinslandschaft} class="link-accent">Vereinslandschaft 1920er–30er</a> ·
+        <a href={U.stammbaum} class="link-accent">Stammbaum RLP</a>.
+      </p>
+    </figcaption>
+  </figure>
+
+  <div class="prose-history mx-auto mt-10 max-w-[46rem] border-t border-[color:var(--color-border)] pt-10">
+    <p class="mb-4 font-sans text-xl font-semibold text-stone-950">Ausführlich: was die Grafik zeigt</p>
+    <p>
+      Die <strong>Hauptlinie</strong> (obere Reihe) folgt der über lange Zeit dokumentierten Traditionsfolge vom ersten organisierten
+      Schachklub in Trier — ausgehend von der Gründung durch <strong>Otto Josef Hunger</strong> — über die spätere
+      <strong>Schachgesellschaft von 1877</strong> (mit mehreren Namens- und Organisationsphasen) zur Bildung der
+      <strong>SG „Turm“</strong> als Spielgemeinschaft vor allem der Fusion von SK und Süd im Jahr <strong>1972</strong>, bis zur
+      heutigen Rechtsform und Bezeichnung <strong>SG Trier 1877</strong> (jüngste größere Zusammenführung <strong>2008</strong>). Die
+      Einzeljahre, Spielorte und Namenswechsel sind in den Artikeln ausgewiesen; die Grafik bietet dazu eine übersichtliche
+      Lesespur.
+    </p>
+    <p>
+      Die <strong>violette Seitenlinie</strong> markiert einen <em>anderen öffentlich sichtbaren Vereinszweig</em>: die
+      <strong>Mosella</strong>-Tradition bzw. die „Neue Triersche Schachgesellschaft“ als eigenständige Organisation mit eigener
+      Turnier- und Vereinsöffentlichkeit — parallel und zugleich im Konkurrenz- und Kooperationsfeld zum älteren SK 1877. Hier lohnt
+      der ausführliche Text zu <a href={U.mosella}>Mosella und Zeitgenossen</a>; er erklärt auch, warum „Parallelität“ historisch
+      normal war und nicht automatisch „Fusion“ bedeutet.
+    </p>
+    <p>
+      Die <strong>türkisen Zuführungen von unten</strong> fassen drei häufig nachgefragte Zuordnungen zusammen: der
+      <strong>SC Trier-Süd</strong> (ab 1927) als Antwort auf den Tod des langjährigen Präsidenten und als strukturelle Ergänzung;
+      der <strong>Turm West</strong> als später in die Turm-Linie einbezogene Gemeinschaft; und der erneute
+      <strong>SC Trier-Süd</strong> in der jüngeren Vereinsgeschichte, der in die heutige SG Trier 1877 einfließt. Für Biographien,
+      Lokale und Zeitungslage siehe <a href={U.vereinslandschaft}>Vereinslandschaft der 1920er–30er</a> und die
+      Detailkapitel in <a href={U.fusionen}>Fusionen bis heute</a>.
+    </p>
+    <p>
+      Die <strong>türkise Kachel rechts</strong> (<a href={U.stammbaum}>Stammbaum Rheinland-Pfalz</a>) ist keine weitere „Station“ im
+      Sinne der Hauptlinie, sondern ein <strong>tabellarischer Überblick</strong>, der dieselben Ereignisse in Datumsform bringt und
+      Trierchen Vereine neben Landeskontext stellt — ideal, wenn man die Grafik mit Zahlen und Namenslisten abgleichen möchte.
+    </p>
+    <p class="text-sm italic text-stone-600">
+      Kurz: Oben die Erzählung in vier großen Schritten, links die Mosella-Parallelität, unten die häufigsten Zuflüsse, rechts die
+      tabellarische Landkarte — alles mit einem Klick in den jeweiligen Artikel.
+    </p>
+  </div>
+</section>
+
+<style>
+  .graph-svg :global(a.graph-node:hover rect) {
+    filter: brightness(0.97);
+    stroke-width: 3px;
+  }
+  .graph-svg :global(a.graph-node:focus-visible) {
+    outline: none;
+  }
+  .graph-svg :global(a.graph-node:focus-visible rect) {
+    stroke: var(--color-accent);
+    stroke-width: 3px;
+  }
+  .graph-svg :global(a.graph-node) {
+    cursor: pointer;
+  }
+</style>

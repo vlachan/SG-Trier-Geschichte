@@ -1,19 +1,20 @@
 ---
+const base = import.meta.env.BASE_URL;
 ---
 
 <button
   type="button"
   id="pf-open"
-  class="rounded-md border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 shadow-sm transition hover:border-stone-300 hover:bg-stone-50"
+  class="rounded-md border border-[color:var(--color-border)] bg-white px-3 py-2 text-base font-semibold text-stone-700 shadow-sm transition hover:border-[color:var(--color-accent-muted)] hover:bg-[color:var(--color-accent-soft)]/50 hover:text-[color:var(--color-accent)]"
 >
   Suche
 </button>
 
 <dialog
   id="pf-dialog"
-  class="w-[min(36rem,calc(100%-2rem))] rounded-xl border border-stone-200 bg-[color:var(--color-paper)] p-0 shadow-xl backdrop:bg-black/40"
+  class="w-[min(36rem,calc(100%-2rem))] rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-paper)] p-0 shadow-xl backdrop:bg-black/40"
 >
-  <div class="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+  <div class="flex items-center justify-between border-b border-[color:var(--color-border)] px-4 py-3">
     <span class="text-sm font-semibold text-stone-900">Suche</span>
     <button
       type="button"
@@ -25,11 +26,11 @@
   </div>
   <div id="pf-slot" class="min-h-[12rem] p-4"></div>
   <p id="pf-hint" class="hidden px-4 pb-4 text-xs text-stone-500">
-    Der Suchindex wird beim Build erzeugt (<code class="rounded bg-stone-100 px-1">npm run build && npm run preview</code>).
+    Die Volltextsuche steht auf dieser Auslieferung nicht zur Verfügung. Bitte später erneut versuchen.
   </p>
 </dialog>
 
-<script is:inline>
+<script is:inline define:vars={{ base }}>
   (function () {
     const dialog = document.getElementById("pf-dialog");
     const openBtn = document.getElementById("pf-open");
@@ -41,13 +42,14 @@
     async function ensurePagefind() {
       if (initialized || !slot) return;
       try {
-        await import("/pagefind/pagefind-ui.js");
+        await import(/* @vite-ignore */ base + "pagefind/pagefind-ui.js");
         var UI = window.PagefindUI;
         if (!UI) throw new Error("PagefindUI missing");
         slot.innerHTML = "";
         new UI({
           element: "#pf-slot",
           showSubResults: true,
+          bundlePath: base + "pagefind/",
         });
         initialized = true;
       } catch (e) {

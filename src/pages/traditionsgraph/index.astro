@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TraditionsGraph from "../../components/TraditionsGraph.astro";
+import { withBase } from "../../lib/paths";
+---
+
+<BaseLayout
+  title="Traditionsgraph — Fusionen — SG Trier 1877"
+  description="Schematischer Graph zur Traditionslinie des Vereins: SK 1877, Schachgesellschaft, SG Turm, SG Trier 1877 mit Zuordnungen."
+>
+  <nav class="text-sm text-[color:var(--color-muted)]" aria-label="Brotkrumen">
+    <a href={withBase("/")} class="link-subtle">Start</a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">Traditionsgraph</span>
+  </nav>
+
+  <header class="mx-auto mt-6 max-w-5xl">
+    <h1 class="font-sans text-3xl font-semibold tracking-tight text-stone-950 md:text-4xl">Traditionsgraph</h1>
+    <p class="mt-4 max-w-3xl font-serif leading-relaxed text-stone-700">
+      Interaktive Übersicht: klickbare Knoten für die Hauptlinie, die Mosella-Parallelität, typische Zuflüsse (SC Süd, Turm West) und
+      den tabellarischen Stammbaum — darunter eine ausführliche Erläuterung mit Verweisen in die Geschichtsartikel.
+    </p>
+  </header>
+
+  <div class="mt-10">
+    <TraditionsGraph />
+  </div>
+</BaseLayout>

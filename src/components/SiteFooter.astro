@@ -1,24 +1,41 @@
 ---
+import { withBase } from "../lib/paths";
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-stone-200 bg-white/60">
+<footer class="mt-20 border-t border-[color:var(--color-border)] bg-gradient-to-b from-[color:var(--color-tint-sky)]/35 to-white/70" data-pagefind-ignore>
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 md:flex-row md:items-start md:justify-between md:px-6">
-    <div>
+    <div class="flex gap-3">
+      <span
+        class="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-stone-200/90 md:h-14 md:w-14"
+        aria-hidden="true"
+      >
+        <img
+          src={withBase("/images/logo-sg-trier-official.jpg")}
+          alt=""
+          width="56"
+          height="56"
+          class="max-h-full max-w-full object-contain"
+          decoding="async"
+        />
+      </span>
+      <div>
       <p class="font-semibold text-stone-900">SG Trier 1877</p>
       <p class="mt-1 max-w-sm text-sm text-[color:var(--color-muted)]">
-        Vereinsgeschichte im Aufbau — Ergänzungen und Archivnachweise werden fortlaufend eingepflegt.
+        Vereinsgeschichte im Aufbau — Ergänzungen und Archivnachweise werden nach und nach ergänzt.
       </p>
+      </div>
     </div>
     <div class="text-sm text-[color:var(--color-muted)]">
       <p>© {year}</p>
       <p class="mt-2">
-        <a href="/quellen" class="underline-offset-2 hover:underline">Literatur & Quellen</a>
+        <a href={withBase("/quellen")} class="link-accent">Literatur & Quellen</a>
       </p>
     </div>
   </div>
   <div
-    class="pointer-events-none select-none border-t border-stone-100 bg-[linear-gradient(135deg,transparent_0,transparent_46%,rgba(107,79,58,0.04)_46%,rgba(107,79,58,0.04)_54%,transparent_54%,transparent_100%)] bg-[length:14px_14px] py-6 text-center text-[10px] uppercase tracking-[0.35em] text-stone-400"
+    class="pointer-events-none select-none border-t border-[color:var(--color-border)]/60 bg-[linear-gradient(135deg,transparent_0,transparent_46%,rgba(194,65,12,0.06)_46%,rgba(52,211,153,0.05)_54%,transparent_54%,transparent_100%)] bg-[length:14px_14px] py-6 text-center text-[10px] uppercase tracking-[0.35em] text-stone-500"
     aria-hidden="true"
   >
     Schach · Trier · seit 1877

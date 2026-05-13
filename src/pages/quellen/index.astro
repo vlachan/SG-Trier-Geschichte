@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import references from "../../data/references.json";
+import { getCollection } from "astro:content";
 
-const refs = references.sort((a, b) => a.id - b.id);
+const refs = (await getCollection("references")).sort((a, b) => a.data.id - b.data.id);
 ---
 
 <BaseLayout title="Literatur & Quellen" description="Fußnotenverzeichnis zur Vereinsgeschichte SG Trier 1877.">
@@ -15,18 +15,19 @@ const refs = references.sort((a, b) => a.id - b.id);
   <ol class="mt-10 space-y-6 font-serif">
     {
       refs.map((r) => (
-        <li id={`ref-${r.id}`} class="scroll-mt-28 border-l-2 border-stone-200 pl-5">
-          <span class="font-sans text-sm font-semibold text-[color:var(--color-accent)]">[{r.id}]</span>
-          <span class="mt-1 block text-sm font-semibold text-stone-900">{r.shortLabel}</span>
-          <p class="mt-2 text-sm leading-relaxed text-stone-800">{r.fullCitation}</p>
-          {r.url ? (
+        <li id={`ref-${r.data.id}`} class="scroll-mt-28 border-l-2 border-[color:var(--color-accent-muted)] pl-5">
+          <span class="font-sans text-sm font-semibold text-[color:var(--color-accent)]">[{r.data.id}]</span>
+          <span class="mt-1 block text-sm font-semibold text-stone-900">{r.data.shortLabel}</span>
+          <p class="mt-2 text-sm leading-relaxed text-stone-800">{r.data.fullCitation}</p>
+          {r.data.url ? (
             <a
-              href={r.url}
-              class="mt-2 inline-block text-sm text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+              href={r.data.url}
+              class="link-accent mt-2 inline-block text-sm"
             >
-              {r.url}
+              {r.data.url}
             </a>
           ) : null}
+          {r.data.note ? <p class="mt-2 text-xs text-[color:var(--color-muted)]">{r.data.note}</p> : null}
         </li>
       ))
     }

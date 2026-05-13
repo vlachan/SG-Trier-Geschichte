@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SG Trier">
+  <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1" />
+  <text
+    x="24"
+    y="31"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, sans-serif"
+    font-size="15"
+    font-weight="700"
+    fill="#c2410c"
+  >
+    SG
+  </text>
+</svg>

@@ -1,0 +1,83 @@
+---
+import type { ChronoNavNeighbor } from "../lib/nav";
+
+interface Props {
+  prev?: ChronoNavNeighbor;
+  next?: ChronoNavNeighbor;
+  variant?: "top" | "bottom";
+}
+
+const { prev, next, variant = "bottom" } = Astro.props;
+
+const isTop = variant === "top";
+const border = isTop
+  ? "border-b border-[color:var(--color-border)] pb-6"
+  : "border-t border-[color:var(--color-border)] pt-8";
+const margin = isTop ? "mb-8" : "mt-14";
+---
+
+{
+  (prev || next) && (
+    <nav
+      class:list={[margin, border, "flex flex-col gap-4 sm:flex-row sm:justify-between sm:gap-6"]}
+      aria-label={isTop ? "Chronologie: vorherige Station" : "Chronologie: nächste Station"}
+    >
+      {prev ? (
+        <a
+          data-js-chrono-prev
+          href={prev.href}
+          class:list={[
+            "group flex flex-1 flex-col rounded-xl border border-[color:var(--color-border)] bg-gradient-to-br from-white to-[color:var(--color-accent-soft)]/35 px-4 py-4 shadow-sm transition hover:border-[color:var(--color-accent-muted)] hover:shadow-md sm:max-w-[min(24rem,48%)]",
+            isTop && "py-3",
+          ]}
+        >
+          <span class="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-muted)]">
+            ← Vorherige Station
+          </span>
+          <span
+            data-chrono-year
+            class="mt-1 font-sans text-xs font-semibold tabular-nums text-[color:var(--color-muted)]"
+          >
+            {prev.year}
+          </span>
+          <span
+            data-chrono-title
+            class="mt-0.5 font-serif text-base font-medium leading-snug text-stone-900 group-hover:text-[color:var(--color-accent)]"
+          >
+            {prev.stationTitle}
+          </span>
+        </a>
+      ) : (
+        <span class="hidden flex-1 sm:block" />
+      )}
+      {next ? (
+        <a
+          data-js-chrono-next
+          href={next.href}
+          class:list={[
+            "group flex flex-1 flex-col rounded-xl border border-[color:var(--color-border)] bg-gradient-to-bl from-white to-[color:var(--color-tint-teal)]/30 px-4 py-4 text-right shadow-sm transition hover:border-[color:var(--color-accent-muted)] hover:shadow-md sm:max-w-[min(24rem,48%)] sm:ml-auto",
+            isTop && "py-3",
+          ]}
+        >
+          <span class="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-muted)]">
+            Nächste Station →
+          </span>
+          <span
+            data-chrono-year
+            class="mt-1 font-sans text-xs font-semibold tabular-nums text-[color:var(--color-muted)]"
+          >
+            {next.year}
+          </span>
+          <span
+            data-chrono-title
+            class="mt-0.5 font-serif text-base font-medium leading-snug text-stone-900 group-hover:text-[color:var(--color-accent)]"
+          >
+            {next.stationTitle}
+          </span>
+        </a>
+      ) : (
+        <span class="hidden flex-1 sm:block" />
+      )}
+    </nav>
+  )
+}

@@ -1,12 +1,16 @@
+---
+import { withBase } from "../lib/paths";
+---
+
 <section
-  class="rounded-lg border border-stone-200 bg-white/80 px-5 py-4 text-sm leading-relaxed text-stone-700 shadow-sm"
+  class="rounded-lg border border-[color:var(--color-border)] bg-gradient-to-r from-white to-[color:var(--color-tint-teal)]/20 px-5 py-4 text-sm leading-relaxed text-stone-700 shadow-sm"
 >
   <p class="font-semibold text-stone-900">Hinweis zur Quellenlage</p>
   <p class="mt-2">
     Diese Darstellung stützt sich auf belegte Quellen. Unbelegte Vermutungen sind im Text
     gekennzeichnet. Fußnotenziffern verweisen auf das <a
-      href="/quellen"
-      class="font-medium text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+      href={withBase("/quellen")}
+      class="link-accent"
       >Literaturverzeichnis</a
     >.
   </p>

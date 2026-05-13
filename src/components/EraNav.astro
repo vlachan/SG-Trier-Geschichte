@@ -1,5 +1,6 @@
 ---
 import { ERA_ORDER, ERA_LABELS } from "../lib/eras";
+import { withBase } from "../lib/paths";
 
 interface Props {
   currentEra?: string;
@@ -15,7 +16,7 @@ const { currentEra } = Astro.props;
       ERA_ORDER.map((id) => (
         <li>
           <a
-            href={`/geschichte/epoche/${id}`}
+            href={withBase(`/geschichte/epoche/${id}`)}
             class:list={[
               "block border-l-2 py-1 pl-3 -ml-px transition hover:text-[color:var(--color-accent)]",
               currentEra === id

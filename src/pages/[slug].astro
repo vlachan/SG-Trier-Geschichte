@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EraNav from "../components/EraNav.astro";
+import ChronoArticleNav from "../components/ChronoArticleNav.astro";
+import CrossLinksSection from "../components/CrossLinksSection.astro";
+import ArticleToc from "../components/ArticleToc.astro";
+import { getCollection, render } from "astro:content";
+import { ERA_LABELS } from "../lib/eras";
+import { chronoUsesHashForSlug, neighborsChrono, relatedEntries, sortHistoryEntries } from "../lib/nav";
+import { CROSS_LINKS } from "../data/cross-links";
+import { TIMELINE_EVENTS } from "../data/timeline";
+import { withBase } from "../lib/paths";
+
+export async function getStaticPaths() {
+  const items = await getCollection("history");
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const all = sortHistoryEntries(await getCollection("history"));
+const { prev, next } = neighborsChrono(all, entry, Astro.url.hash);
+const crossSlugs = new Set((CROSS_LINKS[entry.id] ?? []).map((c) => c.slug));
+const related = relatedEntries(all, entry).filter((r) => !crossSlugs.has(r.id));
+const excludeCross = new Set<string>(
+  [prev?.entry.id, next?.entry.id].filter((x): x is string => typeof x === "string"),
+);
+
+const chronoHashClient = chronoUsesHashForSlug(entry.id);
+
+const timelineForClient = TIMELINE_EVENTS.map((ev) => ({
+  ...ev,
+  href: withBase(ev.href),
+}));
+const siteBaseJson = JSON.stringify(import.meta.env.BASE_URL);
+
+const title = `${entry.data.title} — SG Trier 1877`;
+---
+
+<BaseLayout title={title} description={entry.data.summary}>
+  <nav class="text-sm text-[color:var(--color-muted)]" aria-label="Brotkrumen">
+    <a href={withBase("/")} class="link-subtle">Start</a>
+    <span aria-hidden="true"> / </span>
+    <a href={withBase("/geschichte")} class="link-subtle">Geschichte</a>
+    <span aria-hidden="true"> / </span>
+    <a href={withBase(`/geschichte/epoche/${entry.data.era}`)} class="link-subtle">
+      {ERA_LABELS[entry.data.era] ?? entry.data.era}
+    </a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">{entry.data.title}</span>
+  </nav>
+
+  <p class="lg:hidden">
+    <a
+      href={withBase(`/geschichte/epoche/${entry.data.era}`)}
+      class="link-accent text-sm"
+    >
+      Weitere Artikel: {ERA_LABELS[entry.data.era] ?? entry.data.era} →
+    </a>
+  </p>
+
+  <div class="mt-6 lg:mt-8 lg:flex lg:gap-12">
+    <aside class="mb-10 hidden shrink-0 lg:block lg:w-56">
+      <EraNav currentEra={entry.data.era} />
+      <div class="mt-8">
+        <ArticleToc headings={headings} />
+      </div>
+    </aside>
+
+    <article class="min-w-0 flex-1">
+      <div class="mb-8 lg:hidden">
+        <ArticleToc headings={headings} />
+      </div>
+
+      <header class="border-b border-[color:var(--color-border)] pb-8">
+        <p class="text-sm font-medium text-[color:var(--color-accent)]">
+          {ERA_LABELS[entry.data.era] ?? entry.data.era}
+        </p>
+        <h1 class="mt-2 font-sans text-3xl font-semibold tracking-tight text-stone-950 md:text-4xl">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 font-serif text-lg text-stone-700">{entry.data.summary}</p>
+        <p class="mt-4 text-sm text-[color:var(--color-muted)]">
+          Zuletzt aktualisiert: {entry.data.updated}
+          {entry.data.publishedAt ? ` · Erstpublikation: ${entry.data.publishedAt}` : ""}
+        </p>
+      </header>
+
+      <ChronoArticleNav variant="top" prev={prev} next={next} />
+
+      <div class="prose-history mt-10">
+        <Content />
+      </div>
+
+      <CrossLinksSection entryId={entry.id} all={all} excludeIds={excludeCross} />
+
+      <ChronoArticleNav variant="bottom" prev={prev} next={next} />
+
+      {
+        chronoHashClient && (
+          <script
+            is:inline
+            set:html={`(function(){
+  var stations = ${JSON.stringify(timelineForClient)};
+  var slug = ${JSON.stringify(entry.id)};
+  var siteBase = ${siteBaseJson};
+  function parse(href) {
+    var i = href.indexOf("#");
+    var pathPart = i === -1 ? href : href.slice(0, i);
+    var hash = i === -1 ? "" : href.slice(i + 1);
+    var slugOut = "";
+    var gi = pathPart.indexOf("/geschichte/");
+    if (gi >= 0) {
+      slugOut = pathPart.slice(gi + "/geschichte/".length).replace(/\\/$/, "");
+    } else {
+      var rest = pathPart.indexOf(siteBase) === 0 ? pathPart.slice(siteBase.length) : pathPart.replace(/^\\/geschichte\\//, "");
+      slugOut = rest.replace(/^geschichte\\//, "").replace(/\\/$/, "");
+    }
+    if (slugOut.indexOf("/") >= 0) slugOut = slugOut.split("/")[0];
+    return { slug: slugOut, hash: hash };
+  }
+  function chronoArticleHref(slugPart, h) {
+    var b = siteBase.endsWith("/") ? siteBase.slice(0, -1) : siteBase;
+    if (b.endsWith("/geschichte")) {
+      return b + "/" + slugPart + (h ? "#" + h : "");
+    }
+    return siteBase + "geschichte/" + slugPart + (h ? "#" + h : "");
+  }
+  function stationIndex() {
+    var matches = [];
+    for (var k = 0; k < stations.length; k++) {
+      if (parse(stations[k].href).slug === slug) matches.push(k);
+    }
+    if (matches.length < 2) return -1;
+    var h = (location.hash || "").replace(/^#/, "");
+    for (var m = 0; m < matches.length; m++) {
+      var ix = matches[m];
+      if (parse(stations[ix].href).hash === h) return ix;
+    }
+    return matches[0];
+  }
+  function neighbor(i) {
+    if (i < 0 || i >= stations.length) return null;
+    var ev = stations[i];
+    var p = parse(ev.href);
+    return {
+      href: chronoArticleHref(p.slug, p.hash),
+      year: ev.year,
+      title: ev.title
+    };
+  }
+  function apply() {
+    var ix = stationIndex();
+    if (ix < 0) return;
+    var pr = neighbor(ix - 1);
+    var nx = neighbor(ix + 1);
+    document.querySelectorAll("[data-js-chrono-prev]").forEach(function (a) {
+      if (!pr) {
+        a.setAttribute("hidden", "");
+        return;
+      }
+      a.removeAttribute("hidden");
+      a.setAttribute("href", pr.href);
+      var y = a.querySelector("[data-chrono-year]");
+      var t = a.querySelector("[data-chrono-title]");
+      if (y) y.textContent = pr.year;
+      if (t) t.textContent = pr.title;
+    });
+    document.querySelectorAll("[data-js-chrono-next]").forEach(function (a) {
+      if (!nx) {
+        a.setAttribute("hidden", "");
+        return;
+      }
+      a.removeAttribute("hidden");
+      a.setAttribute("href", nx.href);
+      var y = a.querySelector("[data-chrono-year]");
+      var t = a.querySelector("[data-chrono-title]");
+      if (y) y.textContent = nx.year;
+      if (t) t.textContent = nx.title;
+    });
+  }
+  apply();
+  window.addEventListener("hashchange", apply);
+})();`}
+          />
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <section class="mt-12 rounded-xl border border-[color:var(--color-border)] bg-gradient-to-br from-white to-[color:var(--color-tint-teal)]/20 p-6">
+            <h2 class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+              Verwandte Artikel
+            </h2>
+            <ul class="mt-4 space-y-2 font-serif">
+              {related.map((r) => (
+                <li>
+                  <a class="link-accent" href={withBase(`/geschichte/${r.id}`)}>
+                    {r.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>

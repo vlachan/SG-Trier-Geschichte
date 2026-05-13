@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { CROSS_LINKS } from "../data/cross-links";
+import { withBase } from "../lib/paths";
+
+type HistoryEntry = CollectionEntry<"history">;
+
+interface Props {
+  entryId: string;
+  all: HistoryEntry[];
+  /** Von chronologischer Navigation — keine Doppelung */
+  excludeIds: Set<string>;
+}
+
+const { entryId, all, excludeIds } = Astro.props;
+
+const defs = CROSS_LINKS[entryId] ?? [];
+const bySlug = new Map(all.map((e) => [e.id, e]));
+
+const links = defs
+  .map((d) => {
+    const e = bySlug.get(d.slug);
+    if (!e || excludeIds.has(e.id)) return null;
+    return { entry: e, why: d.why };
+  })
+  .filter(Boolean) as { entry: HistoryEntry; why: string }[];
+---
+
+{
+  links.length > 0 && (
+    <section class="mt-12 rounded-xl border border-[color:var(--color-border)] bg-gradient-to-br from-[color:var(--color-accent-soft)]/45 to-[color:var(--color-tint-sky)]/25 p-6" aria-labelledby="cross-heading">
+      <h2 id="cross-heading" class="font-sans text-sm font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
+        Siehe auch
+      </h2>
+      <ul class="mt-4 space-y-3 font-serif text-sm">
+        {links.map(({ entry, why }) => (
+          <li class="leading-snug">
+            <a href={withBase(`/geschichte/${entry.id}`)} class="link-accent">
+              {entry.data.title}
+            </a>
+            <span class="mt-0.5 block text-[color:var(--color-muted)]">{why}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

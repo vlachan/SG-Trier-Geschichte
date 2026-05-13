@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+import { withBase } from "../../lib/paths";
+
+export async function getStaticPaths() {
+  const items = await getCollection("aktuell");
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, date, heroImage, heroAlt, originalUrl } = entry.data;
+
+const titleFull = `${title} — Aktuelles`;
+---
+
+<BaseLayout title={titleFull} description={summary}>
+  <nav class="text-sm text-[color:var(--color-muted)]" aria-label="Brotkrumen">
+    <a href={withBase("/")} class="link-subtle">Start</a>
+    <span aria-hidden="true"> / </span>
+    <a href={withBase("/aktuelles")} class="link-subtle">Aktuelles</a>
+    <span aria-hidden="true"> / </span>
+    <span class="text-stone-800">{title}</span>
+  </nav>
+
+  <article class="mt-8 max-w-[46rem]">
+    <header class="border-b border-[color:var(--color-border)] pb-8">
+      <p class="text-sm font-medium text-[color:var(--color-accent)]">{date}</p>
+      <h1 class="mt-3 font-sans text-3xl font-semibold tracking-tight text-stone-950 md:text-4xl">
+        {title}
+      </h1>
+      <p class="mt-4 font-serif text-lg text-stone-700">{summary}</p>
+      {
+        originalUrl ? (
+          <p class="mt-4 text-sm text-[color:var(--color-muted)]">
+            Zuerst erschienen auf der Vereinswebsite:{" "}
+            <a href={originalUrl} class="link-accent" target="_blank" rel="noopener noreferrer">
+              Originalmeldung öffnen
+            </a>
+          </p>
+        ) : null
+      }
+    </header>
+
+    {
+      heroImage ? (
+        <figure class="mt-10">
+          <img
+            src={heroImage.startsWith("/") ? withBase(heroImage) : heroImage}
+            alt={heroAlt ?? ""}
+            width={1200}
+            height={675}
+            class="h-auto w-full rounded-xl border border-[color:var(--color-border)] object-cover shadow-sm"
+            loading="eager"
+          />
+          {heroAlt ? (
+            <figcaption class="mt-2 font-serif text-sm text-[color:var(--color-muted)]">{heroAlt}</figcaption>
+          ) : null}
+        </figure>
+      ) : null
+    }
+
+    <div class="prose-history mt-10">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

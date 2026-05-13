@@ -2,11 +2,12 @@
 interface Props {
   n: number;
 }
+import { withBase } from "../lib/paths";
 const { n } = Astro.props;
 ---
 
 <sup
   class="ml-0.5 align-super text-[0.75em] font-medium text-[color:var(--color-accent)]"
 >
-  <a href={`/quellen#ref-${n}`} class="underline-offset-2 hover:underline">{n}</a>
+  <a href={withBase(`/quellen#ref-${n}`)} class="link-accent">{n}</a>
 </sup>

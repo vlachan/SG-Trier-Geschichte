@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { ERA_ORDER, ERA_LABELS } from "../../lib/eras";
 import { sortHistoryEntries } from "../../lib/nav";
+import { withBase } from "../../lib/paths";
 
 const all = sortHistoryEntries(await getCollection("history"));
 ---
@@ -10,7 +11,7 @@ const all = sortHistoryEntries(await getCollection("history"));
 <BaseLayout title="Geschichte — SG Trier 1877" description="Alle Artikel der Vereinsgeschichte nach Epochen.">
   <h1 class="font-sans text-3xl font-semibold tracking-tight text-stone-950">Alle Artikel</h1>
   <p class="mt-3 max-w-2xl font-serif text-stone-700">
-    Chronologisch-logische Einordnung nach Epochen — gleiche Struktur wie in der Seitenleiste.
+    Artikel nach Epochen geordnet — dieselbe Gliederung wie unter „Geschichte“ in der Hauptnavigation.
   </p>
 
   <div class="mt-10 space-y-12">
@@ -25,8 +26,8 @@ const all = sortHistoryEntries(await getCollection("history"));
               {pages.map((e) => (
                 <li>
                   <a
-                    href={`/geschichte/${e.id}`}
-                    class="font-serif text-[color:var(--color-accent)] underline-offset-2 hover:underline"
+                    href={withBase(`/geschichte/${e.id}`)}
+                    class="link-accent font-serif"
                   >
                     {e.data.title}
                   </a>

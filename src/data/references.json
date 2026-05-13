@@ -26,13 +26,13 @@
   {
     "id": 5,
     "shortLabel": "Brief Bledow 1843",
-    "fullCitation": "Brief Ludwig von Bledow an Heydebrandt, 12. September 1843 (über das geplante Trierer Turnier).",
+    "fullCitation": "Brief Ludwig von Bledow an Tassilo von Heydebrand und der Lasa, 12. September 1843 (über das geplante Trierer Turnier).",
     "url": ""
   },
   {
     "id": 6,
     "shortLabel": "Heydebrandt Trier-Aufenthalt",
-    "fullCitation": "Biographische Nachweise zu Heydebrandts Tätigkeit in Trier 1843–1845.",
+    "fullCitation": "Biographische Nachweise zu von der Lasas Tätigkeit in Trier (Regierungsdienst, Aufenthalt).",
     "url": ""
   },
   {
@@ -43,8 +43,8 @@
   },
   {
     "id": 8,
-    "shortLabel": "Koblenz-Buch",
-    "fullCitation": "Geschichte des SV 03/25 Koblenz e.V. und des Schachspiels am Mittelrhein (1800–2010) — Standardwerk („Koblenz-Buch“), Fußnoten u. Jahreschroniken.",
+    "shortLabel": "Geschichte Schach Mittelrhein (1800–2010)",
+    "fullCitation": "Geschichte des SV 03/25 Koblenz e.V. und des Schachspiels am Mittelrhein (1800–2010). Im Fließtext kurz: *Geschichte Schach Mittelrhein* (1800–2010); Vereinschronik mit Fußnoten und Jahreschroniken.",
     "url": ""
   },
   {
@@ -220,5 +220,29 @@
     "shortLabel": "Coblenzer Zeitung 1921",
     "fullCitation": "Coblenzer Zeitung, 3. August 1921: Rubrik „Mittelrheinische Schachnachrichten“ (Digitalfaksimile SV 03/25 Koblenz, CZ210803.jpg).",
     "url": ""
+  },
+  {
+    "id": 38,
+    "shortLabel": "Wikipedia (DE): Von der Lasa",
+    "fullCitation": "Wikipedia: Tassilo von Heydebrand und der Lasa (deutschsprachige Fassung; Abruf Mai 2026).",
+    "url": "https://de.wikipedia.org/wiki/Tassilo_von_Heydebrand_und_der_Lasa"
+  },
+  {
+    "id": 39,
+    "shortLabel": "Wikipedia (EN): Von der Lasa",
+    "fullCitation": "Wikipedia: Tassilo von Heydebrand und der Lasa (English; Abruf Mai 2026).",
+    "url": "https://en.wikipedia.org/wiki/Tassilo_von_Heydebrand_und_der_Lasa"
+  },
+  {
+    "id": 40,
+    "shortLabel": "DSB / Negele 2015",
+    "fullCitation": "Michael Negele: „Der wohl bedeutendste deutsche Schachmeister, -sammler und -schriftsteller im 19. Jahrhundert“ (Deutscher Schachbund, News, 17. Oktober 2015).",
+    "url": "https://www.schachbund.de/news/der-wohl-bedeutendste-deutsche-schachmeister-sammler-und-schriftsteller-im-19jahrhundert.html"
+  },
+  {
+    "id": 41,
+    "shortLabel": "ADB / Deutsche Biographie",
+    "fullCitation": "Wilhelm Uhl: Heydebrand und der Lasa, Tassilo von. In: Allgemeine Deutsche Biographie (ADB). Band 50. Duncker & Humblot, Leipzig 1905, S. 297–305 (Digitalisat Deutsche Biographie).",
+    "url": "https://www.deutsche-biographie.de/pnd116786647.html"
   }
 ]

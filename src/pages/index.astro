@@ -6,6 +6,7 @@ import { getCollection } from "astro:content";
 import { ERA_ORDER, ERA_LABELS } from "../lib/eras";
 import { sortHistoryEntries } from "../lib/nav";
 import { TIMELINE_EVENTS } from "../data/timeline";
+import { withBase } from "../lib/paths";
 
 const all = sortHistoryEntries(await getCollection("history"));
 const byEra = new Map<string, typeof all>();
@@ -30,18 +31,6 @@ const recent = [...all]
     <h1 class="mt-4 font-sans text-4xl font-semibold tracking-tight text-stone-950 md:text-5xl">
       Vereinsgeschichte
     </h1>
-    <p class="mt-3 max-w-2xl font-serif leading-relaxed text-stone-700">
-      Chronologie und Epochen unten; innerhalb jedes Artikels führt der Lesepfad am Ende chronologisch weiter.
-    </p>
-    <p class="mt-4">
-      <a
-        href="#chronologie-heading"
-        class="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 shadow-sm transition hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]"
-      >
-        Zur Chronologie
-        <span aria-hidden="true">↓</span>
-      </a>
-    </p>
   </section>
 
   <div class="mt-12 md:mt-16">
@@ -60,10 +49,12 @@ const recent = [...all]
         ERA_ORDER.map((era) => {
           const pages = sortHistoryEntries(byEra.get(era) ?? []);
           const lead = pages[0];
-          const primaryHref = lead ? `/geschichte/${lead.id}` : `/geschichte/epoche/${era}`;
+          const primaryHref = lead
+            ? withBase(`/geschichte/${lead.id}`)
+            : withBase(`/geschichte/epoche/${era}`);
           const moreCount = pages.length > 1 ? pages.length - 1 : 0;
           return (
-            <article class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white/90 shadow-sm transition hover:border-stone-300 hover:shadow-md">
+            <article class="flex flex-col overflow-hidden rounded-2xl border border-[color:var(--color-border)] bg-gradient-to-b from-white to-[color:var(--color-tint-teal)]/25 shadow-sm transition hover:border-[color:var(--color-accent-muted)] hover:shadow-md">
               <a
                 href={primaryHref}
                 class="group flex flex-1 flex-col p-5 transition duration-200 hover:-translate-y-px motion-reduce:transform-none"
@@ -79,10 +70,10 @@ const recent = [...all]
                 </span>
               </a>
               {moreCount > 0 && (
-                <div class="border-t border-stone-100 bg-stone-50/80 px-5 py-2.5 text-center">
+                <div class="border-t border-[color:var(--color-border)]/80 bg-[color:var(--color-tint-sky)]/30 px-5 py-2.5 text-center">
                   <a
-                    href={`/geschichte/epoche/${era}`}
-                    class="text-xs font-medium text-[color:var(--color-muted)] underline-offset-2 hover:text-[color:var(--color-accent)] hover:underline"
+                    href={withBase(`/geschichte/epoche/${era}`)}
+                    class="link-subtle text-xs"
                   >
                     + {moreCount} weitere Artikel dieser Epoche
                   </a>
@@ -95,7 +86,7 @@ const recent = [...all]
     </div>
   </section>
 
-  <div class="mt-16 max-w-3xl border-t border-stone-200 pt-12">
+  <div class="mt-16 max-w-3xl border-t border-[color:var(--color-border)] pt-12">
     <SourceDisclaimer />
   </div>
 
@@ -111,8 +102,8 @@ const recent = [...all]
         recent.map((e) => (
           <li>
             <a
-              href={`/geschichte/${e.id}`}
-              class="group flex flex-col rounded-xl border border-stone-200 bg-white/90 px-4 py-3 shadow-sm transition hover:border-[color:var(--color-accent-soft)] hover:shadow-md"
+              href={withBase(`/geschichte/${e.id}`)}
+              class="group flex flex-col rounded-xl border border-[color:var(--color-border)] bg-gradient-to-br from-white to-[color:var(--color-tint-sky)]/30 px-4 py-3 shadow-sm transition hover:border-[color:var(--color-accent-muted)] hover:shadow-md"
             >
               <span class="font-medium text-stone-900 group-hover:text-[color:var(--color-accent)]">
                 {e.data.title}

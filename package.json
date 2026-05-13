@@ -17,6 +17,12 @@
     "astro": "^5.18.1",
     "pagefind": "^1.5.2",
     "tailwindcss": "^4.3.0",
+    "unist-util-visit": "^5.1.0",
     "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@types/node": "^25.7.0",
+    "typescript": "^5.9.3"
   }
 }
