@@ -77,9 +77,9 @@ Redaktion erfolgt **direkt im Repository** (MDX/JSON/Bilder); ein späteres Brow
 
 ### 3.4 Zitierweise „Geschichte Schach Mittelrhein“
 
-Die zentrale Vereinschronik **Geschichte des SV 03/25 Koblenz e.V. und des Schachspiels am Mittelrhein (1800–2010)** wird im Fließtext durchgängig kurz als
+Die zentrale Vereinschronik **Thomas Bohn: Geschichte des SV 03/25 Koblenz e.V. und des Schachspiels am Mittelrhein (1800–2025)** (Chronik-PDF, Stand November 2025) wird im Fließtext durchgängig kurz als
 
-***Geschichte Schach Mittelrhein* (1800–2010)**
+***Geschichte Schach Mittelrhein* (1800–2025)**
 
 mit Fußnote **[8]** geführt. Der frühere Umgangsname „Koblenz-Buch“ wurde **bewusst entfernt**; der vollständige Titel steht in `references.json` und auf `/quellen`.
 
