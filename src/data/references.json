@@ -244,5 +244,41 @@
     "shortLabel": "ADB / Deutsche Biographie",
     "fullCitation": "Wilhelm Uhl: Heydebrand und der Lasa, Tassilo von. In: Allgemeine Deutsche Biographie (ADB). Band 50. Duncker & Humblot, Leipzig 1905, S. 297–305 (Digitalisat Deutsche Biographie).",
     "url": "https://www.deutsche-biographie.de/pnd116786647.html"
+  },
+  {
+    "id": 42,
+    "shortLabel": "KSP: Teufel schuf das Würfelspiel",
+    "fullCitation": "Klett/Karlsruher Schriften: *Der Teufel schuf das Würfelspiel …* (PDF über OpenEdition); ordnet u. a. die Trierer Synoden von 1227 und 1310 in die Tradition kirchlicher Spielverbote ein.",
+    "url": "https://books.openedition.org/ksp/pdf/3151"
+  },
+  {
+    "id": 43,
+    "shortLabel": "Wikipedia: Schachverbot",
+    "fullCitation": "Wikipedia (deutsch): „Schachverbot“ — Überblick über mittelalterliche und frühneuzeitliche kirchliche Verbote (u. a. Würzburger Synode 1329) und europäischen Kontext.",
+    "url": "https://de.wikipedia.org/wiki/Schachverbot"
+  },
+  {
+    "id": 44,
+    "shortLabel": "domradio: Schach und Kirche",
+    "fullCitation": "domradio.de: „Zwischen Begeisterung und Verbot — Vom Verhältnis zwischen Schach und Kirche“ (populärwissenschaftlich; Gründe für Verbote: Zeit, Wetten, Seelsorge).",
+    "url": "https://www.domradio.de/artikel/zwischen-begeisterung-und-verbot-vom-verhaeltnis-zwischen-schach-und-kirche"
+  },
+  {
+    "id": 45,
+    "shortLabel": "DSB Imagebroschüre 2012",
+    "fullCitation": "Deutscher Schachbund: Imagebroschüre (PDF, 2012) — Schach als „ritterliche Kunst“ und als Bestandteil gebildeter Salonkultur seit Hochmittelalter bzw. 18./19. Jahrhundert.",
+    "url": "https://www.schachbund.de/files/dsb/oeffentlichkeit/Imagebroschuere_2012.pdf"
+  },
+  {
+    "id": 46,
+    "shortLabel": "DSB: Schach — ritterliches Spiel",
+    "fullCitation": "Deutscher Schachbund: „Schach — auch das ritterliche Spiel!“ (BSP-News) — Tradition der ritterlichen Bildungsfertigkeiten.",
+    "url": "https://www.schachbund.de/bspnews/schach-auch-das-ritterliche-spiel.html"
+  },
+  {
+    "id": 48,
+    "shortLabel": "Geschichte SV Koblenz (PDF, 2025)",
+    "fullCitation": "Manuskript/PDF: *Geschichte des SV Koblenz* (Stand November 2025) — u. a. Verbandsakten zum mittelrheinischen Ligabetrieb und Formulierungen zum trierischen SV 1877/27 in der Saison 1955/56.",
+    "url": "https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/73687811/47ea6a15-0817-4b0d-9507-6dae583ab3c3/Geschichte-SV-Koblenz-Stand-November-2025.pdf"
   }
 ]

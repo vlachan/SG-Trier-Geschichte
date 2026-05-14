@@ -18,7 +18,7 @@ export const ERA_LABELS: Record<string, string> = {
   vorgeschichte: "Vorgeschichte",
   "gruendung-frueh": "Gründung & frühe Jahre",
   "mosella-triersche-sg": "Mosella & Triersche SG",
-  "vereinslandschaft-1920-1930": "Vereinslandschaft 1920er–1930er",
+  "vereinslandschaft-1920-1930": "Vereinslandschaft 1920er–1937",
   "fusionen-heute": "Fusionen bis heute",
   "personen-tiefen": "Personen",
   "orte-exkurse": "Orte & Exkurse",
